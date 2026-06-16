@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  ════════════════════════════════════════════════════════════════════════
+  TO THE MOON — PRIVACY POLICY PAGE
+  ════════════════════════════════════════════════════════════════════════
+  MAINTAINER NOTES
+
+  1. PHASE 2 (COMPETITIONS) WIPE INSTRUCTIONS:
+     Every mention of competitions is wrapped in comment markers:
+
+        <!- - PHASE2-START - ->   ...content...   <!- - PHASE2-END - ->
+
+     and carries the CSS class "p2". When the Compete update ships:
+       a) Search this file for "PHASE2" and delete every marked block
+          (there are 6: one nav link, one summary line, one tier line
+          in §03, one full section, one third-party line, one
+          retention line).
+       b) Optionally delete the "PHASE 2 STYLES" block in the CSS.
+       c) Replace with the live competition terms.
+     Nothing outside the marked blocks references competitions.
+
+  2. PLACEHOLDERS FILLED: effective date June 22, 2026; contact
+     email on page; developer Jesus Legardi. Account
+     deletion is fully in-app and automated via server function
+     (see §10); the contact email remains as a fallback path.
+  ════════════════════════════════════════════════════════════════════════
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — To The Moon</title>
+<meta name="description" content="To The Moon privacy policy: exactly what data the app collects, why, who can see it, and how you stay in control.">
+<!--
+  SELF-HOSTED FONTS (privacy: no visitor data is sent to Google).
+  Place these 5 files in a "fonts" folder next to this HTML file:
+    fonts/Audiowide-Regular.woff2
+    fonts/Poppins-Light.woff2      (weight 300)
+    fonts/Poppins-Regular.woff2    (weight 400)
+    fonts/Poppins-Medium.woff2     (weight 500)
+    fonts/Poppins-SemiBold.woff2   (weight 600)
+  Free download (both fonts are open-license): https://gwfh.mranftl.com
+  (search "Audiowide" and "Poppins", select the weights above, download
+  the woff2 files and rename to match). If a file is missing, the page
+  still works — it falls back to system fonts.
+-->
+<style>
+  @font-face {
+    font-family: "Audiowide";
+    src: url("fonts/Audiowide-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Light.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-Medium.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: "Poppins";
+    src: url("fonts/Poppins-SemiBold.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --void: #050510;
+    --void-2: #0a0a1c;
+    --cyan: #21FEF0;
+    --magenta: #CF70EA;
+    --ink: #E9EBF4;
+    --dim: #9BA1B8;
+    --faint: #6A7088;
+    --hairline: rgba(233, 235, 244, 0.10);
+    --card: rgba(255, 255, 255, 0.025);
+    --max: 780px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--ink);
+    font-family: "Poppins", system-ui, sans-serif;
+    font-weight: 300;
+    font-size: 16.5px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── Starfield ─────────────────────────────────────────────── */
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(33, 254, 240, 0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 85% 110%, rgba(207, 112, 234, 0.05), transparent 60%),
+      linear-gradient(180deg, var(--void-2) 0%, var(--void) 35%);
+  }
+  .stars, .stars-2 {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-repeat: repeat;
+  }
+  .stars {
+    background-image:
+      radial-gradient(1.4px 1.4px at 25px 35px, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1px 1px at 110px 90px, rgba(33,254,240,0.8), transparent),
+      radial-gradient(1.2px 1.2px at 200px 160px, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 320px 60px, rgba(255,255,255,0.55), transparent),
+      radial-gradient(1.3px 1.3px at 410px 220px, rgba(207,112,234,0.75), transparent),
+      radial-gradient(1px 1px at 60px 250px, rgba(255,255,255,0.6), transparent);
+    background-size: 480px 300px;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+  .stars-2 {
+    background-image:
+      radial-gradient(0.8px 0.8px at 80px 120px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(0.7px 0.7px at 240px 40px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(0.9px 0.9px at 360px 180px, rgba(33,254,240,0.45), transparent),
+      radial-gradient(0.7px 0.7px at 150px 260px, rgba(255,255,255,0.35), transparent),
+      radial-gradient(0.8px 0.8px at 430px 100px, rgba(207,112,234,0.4), transparent);
+    background-size: 520px 320px;
+    animation: twinkle 9s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.55; }
+    to   { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stars, .stars-2 { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ── Layout shell ──────────────────────────────────────────── */
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 28px 120px;
+  }
+
+  /* ── Hero ──────────────────────────────────────────────────── */
+  header {
+    padding: 110px 0 64px;
+    text-align: center;
+  }
+  .brand {
+    font-family: "Audiowide", sans-serif;
+    font-size: 15px;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    text-shadow: 0 0 18px rgba(33, 254, 240, 0.45);
+  }
+  h1 {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    font-size: clamp(34px, 6vw, 54px);
+    margin: 22px 0 18px;
+    letter-spacing: 0.02em;
+    background: linear-gradient(92deg, var(--cyan) 10%, #d9faff 50%, var(--magenta) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    color: var(--dim);
+    max-width: 560px;
+    margin: 0 auto;
+    font-size: 16px;
+  }
+  .effective {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 7px 18px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+  .effective strong { color: var(--ink); font-weight: 500; }
+
+  /* ── Table of contents ─────────────────────────────────────── */
+  nav.toc {
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    background: var(--card);
+    padding: 26px 30px;
+    margin-bottom: 80px;
+    backdrop-filter: blur(6px);
+  }
+  nav.toc h2 {
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 14px;
+  }
+  nav.toc ol {
+    list-style: none;
+    columns: 2;
+    column-gap: 36px;
+  }
+  nav.toc li { break-inside: avoid; margin-bottom: 6px; }
+  nav.toc a {
+    color: var(--dim);
+    text-decoration: none;
+    font-size: 14.5px;
+    transition: color 0.2s;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible { color: var(--cyan); }
+  nav.toc a .n {
+    color: var(--cyan);
+    font-family: "Audiowide", sans-serif;
+    font-size: 11px;
+    margin-right: 9px;
+    opacity: 0.85;
+  }
+  @media (max-width: 560px) { nav.toc ol { columns: 1; } }
+
+  /* ── Journey trail spine ───────────────────────────────────── */
+  main { position: relative; }
+  main::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: linear-gradient(180deg,
+      rgba(33,254,240,0.55) 0%,
+      rgba(33,254,240,0.18) 55%,
+      rgba(207,112,234,0.35) 100%);
+  }
+  @media (max-width: 900px) { main::before { display: none; } }
+
+  section { margin-bottom: 76px; position: relative; }
+  section::before {
+    content: "";
+    position: absolute;
+    left: -38px;
+    top: 14px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--void);
+    border: 1.5px solid var(--cyan);
+    box-shadow: 0 0 10px rgba(33, 254, 240, 0.5);
+  }
+  @media (max-width: 900px) { section::before { display: none; } }
+
+  .eyebrow {
+    font-family: "Audiowide", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  h2.title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 0.01em;
+    margin-bottom: 18px;
+    color: #fff;
+  }
+  h3 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 16.5px;
+    color: var(--cyan);
+    margin: 30px 0 10px;
+  }
+  p { margin-bottom: 16px; color: var(--ink); }
+  p.muted { color: var(--dim); font-size: 15px; }
+  strong { font-weight: 500; color: #fff; }
+  a.inline { color: var(--cyan); text-decoration: none; border-bottom: 1px solid rgba(33,254,240,0.3); }
+  a.inline:hover { border-bottom-color: var(--cyan); }
+
+  ul.data {
+    list-style: none;
+    margin: 0 0 18px;
+  }
+  ul.data li {
+    padding: 12px 0 12px 26px;
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
+    color: var(--ink);
+  }
+  ul.data li:last-child { border-bottom: none; }
+  ul.data li::before {
+    content: "◆";
+    position: absolute;
+    left: 0;
+    top: 13px;
+    font-size: 9px;
+    color: var(--cyan);
+    opacity: 0.8;
+  }
+  ul.data li b {
+    font-weight: 500;
+    color: #fff;
+  }
+
+  .divider {
+    height: 1px;
+    margin: 26px 0;
+    background: linear-gradient(90deg, transparent, var(--hairline) 20%, var(--hairline) 80%, transparent);
+  }
+
+  .note {
+    border-left: 2px solid var(--cyan);
+    background: rgba(33, 254, 240, 0.045);
+    border-radius: 0 12px 12px 0;
+    padding: 16px 20px;
+    margin: 22px 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  /* ── PHASE 2 STYLES (safe to delete with the Phase 2 blocks) ── */
+  .p2 {
+    border: 1px dashed rgba(207, 112, 234, 0.55);
+    background: rgba(207, 112, 234, 0.05);
+    border-radius: 16px;
+    padding: 30px 30px 22px;
+  }
+  .p2 section, section.p2 { margin-bottom: 0; }
+  section.p2::before {
+    border-color: var(--magenta);
+    box-shadow: 0 0 10px rgba(207, 112, 234, 0.55);
+  }
+  .p2 .eyebrow, .p2 h3 { color: var(--magenta); }
+  .p2 ul.data li::before { color: var(--magenta); }
+  .badge-upcoming {
+    display: inline-block;
+    font-family: "Audiowide", sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--void);
+    background: linear-gradient(92deg, var(--magenta), #e9a8f8);
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+  }
+  .p2-inline {
+    color: var(--magenta);
+    font-weight: 400;
+  }
+  /* ── END PHASE 2 STYLES ── */
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    margin-top: 40px;
+    padding-top: 38px;
+    text-align: center;
+    color: var(--faint);
+    font-size: 13.5px;
+  }
+  footer .brand { font-size: 12px; display: block; margin-bottom: 12px; }
+  footer a { color: var(--dim); text-decoration: none; border-bottom: 1px solid var(--hairline); }
+  footer a:hover { color: var(--cyan); }
+
+  ::selection { background: rgba(33, 254, 240, 0.25); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true"></div>
+<div class="stars-2" aria-hidden="true"></div>
+
+<div class="wrap">
+
+  <header>
+    <div class="brand">To The Moon</div>
+    <h1>Privacy Policy</h1>
+    <p class="hero-sub">Exactly what data the app collects, why it collects it, who can see it, and how you stay in control. Nothing more is collected than what is written here.</p>
+    <div class="effective">Effective date: <strong>June 22, 2026</strong></div>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1"><span class="n">01</span>Who we are &amp; scope</a></li>
+      <li><a href="#s2"><span class="n">02</span>The short version</a></li>
+      <li><a href="#s3"><span class="n">03</span>Data we collect</a></li>
+      <li><a href="#s4"><span class="n">04</span>How we use your data</a></li>
+      <li><a href="#s5"><span class="n">05</span>What others can see — your choices</a></li>
+      <!-- PHASE2-START : nav link — delete this <li> when Compete ships -->
+      <li><a href="#s6"><span class="n">06</span>Competitions <span class="p2-inline">(upcoming)</span></a></li>
+      <!-- PHASE2-END -->
+      <li><a href="#s7"><span class="n">07</span>Services we rely on</a></li>
+      <li><a href="#s8"><span class="n">08</span>Photos &amp; file storage</a></li>
+      <li><a href="#s9"><span class="n">09</span>Notifications &amp; reminders</a></li>
+      <li><a href="#s10"><span class="n">10</span>Retention &amp; deletion</a></li>
+      <li><a href="#s11"><span class="n">11</span>Children</a></li>
+      <li><a href="#s12"><span class="n">12</span>Security</a></li>
+      <li><a href="#s13"><span class="n">13</span>Changes to this policy</a></li>
+      <li><a href="#s14"><span class="n">14</span>Contact</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- ═══════════ 01 ═══════════ -->
+    <section id="s1">
+      <div class="eyebrow">Section 01</div>
+      <h2 class="title">Who we are &amp; what this policy covers</h2>
+      <p>To The Moon is a personal habit tracking app operated by <strong>Jesus Legardi</strong> ("we", "us", "the To The Moon team"). This policy covers the To The Moon iOS app, its widgets, and its notifications.</p>
+      <p>Our principle is simple: <strong>To The Moon is a private discipline system.</strong> Your habits, points, fuel, records, notes, and Journey exist for you. When friends and competitions arrive in a future update, you will be in full control of the information you choose to make public. We collect the data needed to run the app, sync it across your devices, and nothing beyond what is listed in this document. We do not sell your data, and we do not show you ads.</p>
+    </section>
+
+    <!-- ═══════════ 02 ═══════════ -->
+    <section id="s2">
+      <div class="eyebrow">Section 02</div>
+      <h2 class="title">The short version</h2>
+      <ul class="data">
+        <li><b>Your habit data is private.</b> Your habits, marks, points, fuel, weekly records, notes, photos, and Journey are tied to your account and are never shown to other users without your consent.</li>
+        <li><b>Only your username is always public.</b> Every other profile detail, like your name, profile picture, bio, and whether you can receive friend requests, is controlled by you in the app's privacy settings, and you can go fully private. (Privacy settings will be made available when the competitions and friends update is delivered; until then, no other user of the app can possibly see any of your personal information.)</li>
+        <li><b>Three companies process data for us:</b> Apple (sign-in and payments), Google (Firebase — our database, file storage, authentication, and push notifications, plus Google Sign-In), and RevenueCat (subscription management). No one else receives your data.</li>
+        <li><b>Payments never touch our servers.</b> Purchases are handled by Apple end to end. We never see your card or banking details and we cannot issue refunds for mistaken purchases.</li>
+        <li><b>You can delete your account anytime.</b> Account deletion is built into the Profile screen, runs automatically on our servers, and is permanent and unrecoverable.</li>
+        <!-- PHASE2-START : summary line — delete this <li> when Compete ships -->
+        <li><b><span class="p2-inline">Competitions are an upcoming update.</span></b> The Compete feature is not yet released. Until it launches, no competition data is collected from you, and any competition infrastructure that exists is accessible and visible only to the To The Moon team — not to other users.</li>
+        <!-- PHASE2-END -->
+      </ul>
+    </section>
+
+    <!-- ═══════════ 03 ═══════════ -->
+    <section id="s3">
+      <div class="eyebrow">Section 03</div>
+      <h2 class="title">Data we collect</h2>
+
+      <h3>Account &amp; identity</h3>
+      <ul class="data">
+        <li><b>Sign-in credentials</b> are handled by Firebase Authentication, including Sign in with Apple or Google Sign-In, and the email address associated with your chosen sign-in method.</li>
+        <li><b>Username</b> — your public handle inside the app. This is the only piece of profile information that is always visible to other users.</li>
+        <li><b>Other profile details</b> — display name, profile picture, and bio.</li>
+      </ul>
+
+      <h3>Habit &amp; progress data</h3>
+      <ul class="data">
+        <li><b>Your habit lists</b> — Build and Break habits, including their names, colors, priorities, schedules, and times.</li>
+        <li><b>Your marks and scores</b> — done, missed, and pending statuses, points earned or lost, rocket fuel level, and Goal of the Week selections.</li>
+        <li><b>Weekly records</b> — archived week history including totals, done/missed counts, and end-of-week fuel.</li>
+        <li><b>Notes</b> — written and rich-text notes you attach to habits, including notes you choose to keep in the Notebook after a habit is deleted.</li>
+        <li><b>Journey data</b> — your Journey progress, goals, vision board notes and images, and milestone notes and images.</li>
+      </ul>
+
+      <h3>Photos</h3>
+      <ul class="data">
+        <li><b>Album photos</b> are always taken with the in-app camera and attach to completed habits. <b>Vision board images and milestone images</b> are selected from your photo library (features available on paid tiers). We only ever receive the individual photos you take or select — the app never scans, indexes, or bulk-uploads your photo library.</li>
+      </ul>
+
+      <h3>Preferences &amp; device data</h3>
+      <ul class="data">
+        <li><b>App settings</b> — your theme, colors, shapes, background mode, sorting, launch page, language, date format, app icon mode, and similar customization choices, synced so your setup follows your account.</li>
+        <li><b>Widget data</b> — a copy of your current habits and stats is stored on your device in a protected container shared only with the To The Moon widgets. It never leaves your device through the widget.</li>
+        <li><b>Push notification tokens</b> — a device token that lets us deliver reminders and app-update notices to your device. The token identifies your device for delivery; it contains no message content.</li>
+      </ul>
+
+      <h3>Purchases</h3>
+      <ul class="data">
+        <li><b>Subscription status</b> — whether your account has Free, Comfort, or Pro access, processed through Apple's StoreKit and RevenueCat. We receive entitlement and receipt information, never your payment details.</li>
+        <li><b>What each tier changes about your data.</b> <b>Free</b> includes the complete habit tracking system with up to 3 album photos. <b>Comfort</b> raises the album cap to 365 photos and unlocks vision board and milestone photos, which use photo library selection. <b>Pro</b> removes photo limits and unlocks social features<!-- PHASE2-START : tier line — delete this span (and the preceding word "social features" can become "friends and competitions") when Compete ships --><span class="p2-inline"> — including friends and competitions, which are part of an upcoming update; until that update is released, Pro is not available as a product plan, and any competition data is accessible and visible only to the To The Moon team</span><!-- PHASE2-END -->. Free trials are managed entirely by Apple and can be cancelled anytime; current prices and billing periods are always shown in the app's subscription screen and on the App Store.</li>
+      </ul>
+
+      <div class="note">We do not collect your location, contacts, browsing history, health data, or advertising identifiers, and the app contains no advertising or third-party analytics networks.</div>
+    </section>
+
+    <!-- ═══════════ 04 ═══════════ -->
+    <section id="s4">
+      <div class="eyebrow">Section 04</div>
+      <h2 class="title">How we use your data</h2>
+      <p>Every piece of data above maps to a function you can see in the app:</p>
+      <ul class="data">
+        <li><b>Running your tracker</b> — storing your habits, calculating points and fuel, building weekly records and your Journey progression.</li>
+        <li><b>Syncing across your devices</b> — your account data lives in our cloud database so your habits, settings, and history follow you when you sign in elsewhere.</li>
+        <li><b>Keeping your proof and memories</b> — storing the photos and notes you attach so your Album, Notebook, and Journey persist.</li>
+        <li><b>Reminders</b> — scheduling notifications for habit times, unchecked days, and end-of-week warnings, according to your notification settings.</li>
+        <li><b>Widgets</b> — showing today's habits and weekly stats on your home screen.</li>
+        <li><b>Purchase information</b> — verifying your subscription tier and unlocking the features it includes.</li>
+        <li><b>Support &amp; integrity</b> — resolving issues you report and protecting the service against abuse.</li>
+      </ul>
+      <p class="muted">We do not use your data for advertising, we do not sell it, and we do not use the content of your habits, notes, or photos for any purpose other than showing it back to you.</p>
+      <p><strong>Why we're allowed to do this</strong> (the "legal basis", for readers in the EU, UK, and similar regions): we process your data because it's necessary to provide the service you signed up for — your tracker, sync, and purchases; because you've actively chosen features that need it — like notifications and the photos you attach; or because we have a legitimate interest in keeping the service safe and free of abuse. We never process your data for purposes beyond the ones written in this section.</p>
+    </section>
+
+    <!-- ═══════════ 05 ═══════════ -->
+    <section id="s5">
+      <div class="eyebrow">Section 05</div>
+      <h2 class="title">What others can see — and your choices</h2>
+      <p><strong>Always public:</strong> your username. It is how other users can find you, and it is the only profile field that cannot be hidden.</p>
+      <p><strong>Always private:</strong> your habits, marks, points, fuel, weekly records, notes, evidence photos, Album, Notebook, and Journey. No other user is shown this content anywhere in the app.</p>
+      <p><strong>Up to you:</strong> everything else about your profile is governed by your in-app privacy settings:</p>
+      <ul class="data">
+        <li><b>Profile picture visibility</b> — Everyone, Friends, or No One.</li>
+        <li><b>Name visibility</b> — Everyone, Friends, or No One.</li>
+        <li><b>Bio visibility</b> — Everyone, Friends, or No One.</li>
+        <li><b>Friend requests</b> — you choose whether you can receive friend requests at all. You can also block specific users; your blocked list is visible only to you.</li>
+      </ul>
+      <p>If privacy is a priority, set everything to "No One" and disable friend requests, and your presence in To The Moon is reduced to a username. That is your right, and the app is fully usable that way. (Privacy settings will be made available when the competitions and friends update is delivered; until then, no other user of the app can possibly see any of your personal information.)</p>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+         PHASE2-START : FULL COMPETITIONS SECTION
+         DELETE FROM HERE TO THE MATCHING PHASE2-END WHEN COMPETE
+         SHIPS, AND REPLACE WITH THE LIVE COMPETITION TERMS.
+         ═══════════════════════════════════════════════════════════ -->
+    <section id="s6" class="p2">
+      <span class="badge-upcoming">Upcoming update — not yet released</span>
+      <div class="eyebrow">Section 06</div>
+      <h2 class="title">Competitions (upcoming feature)</h2>
+      <p><strong>Competitions are part of an upcoming update and are not yet available.</strong> The Compete tab in the current app is presented as coming soon, and no competition gameplay is possible today. This section describes, in advance and for transparency, the data that competitions will involve once the update is released.</p>
+      <p><strong>Until the competitions update is released, all data described in this section is only accessible and visible to the To The Moon team.</strong> No other user can see it, and none of it is collected from you through normal use of the app today.</p>
+
+      <h3>What competitions will involve when the update is released</h3>
+      <ul class="data">
+        <li><b>Competition records</b> — a competition entry listing its participants and pending invitees, so the app knows who is in each competition. <span class="p2-inline">Upcoming — until release, accessible and visible only to the To The Moon team.</span></li>
+        <li><b>Competition invitations</b> — other users will be able to send you competition invitations, which you can accept or reject, subject to your privacy and friend-request settings. <span class="p2-inline">Upcoming — until release, accessible and visible only to the To The Moon team.</span></li>
+        <li><b>Shared performance data</b> — joining a competition will mean sharing competition-relevant performance (such as scores or completion stats for the competition) with that competition's participants. <span class="p2-inline">Upcoming — until release, accessible and visible only to the To The Moon team.</span></li>
+        <li><b>Group lists</b> — group competition modes will involve shared habit lists visible to that group's participants. <span class="p2-inline">Upcoming — until release, accessible and visible only to the To The Moon team.</span></li>
+        <li><b>Friends</b> — your friends list, used to invite and compete with people you know. Friend connections require action from both sides. <span class="p2-inline">Competitions are upcoming — until release, competition-related friend data is accessible and visible only to the To The Moon team.</span></li>
+      </ul>
+
+      <p>Joining a competition will always be your explicit choice. Your private tracker data — habits, notes, photos, Album, Notebook, and Journey — will remain private and is not part of what competitions share. When the competitions update is released, this policy will be updated with the final terms before the feature is active, and this section will be replaced.</p>
+    </section>
+    <!-- ═══════════════════════════════════════════════════════════
+         PHASE2-END : FULL COMPETITIONS SECTION
+         ═══════════════════════════════════════════════════════════ -->
+
+    <!-- ═══════════ 07 ═══════════ -->
+    <section id="s7">
+      <div class="eyebrow">Section 07</div>
+      <h2 class="title">Services we rely on</h2>
+      <p>To The Moon shares data with exactly three companies, each for a specific job. No other third party receives your data.</p>
+      <ul class="data">
+        <li><b>Apple</b> — Sign in with Apple, and all payment processing through StoreKit. Apple handles your payment information under its own terms; we never receive your card or banking details.</li>
+        <li><b>Google (Firebase)</b> — our core infrastructure: Firebase Authentication (including Google Sign-In), the Firestore database that stores your account data, Firebase Storage for your photos, and Firebase Cloud Messaging for push notifications. Your data is stored on Google's cloud infrastructure under Google's security and compliance terms.</li>
+        <li><b>RevenueCat</b> — subscription management. RevenueCat receives purchase receipts and an app user identifier to determine your subscription tier. RevenueCat is the only company outside Apple and Google that receives any data about your use of the app.</li>
+      </ul>
+      <!-- PHASE2-START : third-party note — delete this paragraph when Compete ships -->
+      <p class="muted p2-inline" style="border:1px dashed rgba(207,112,234,0.4); border-radius:12px; padding:14px 18px;">When the upcoming competitions update is released, no additional third-party companies are planned — competitions will run on the same infrastructure listed above. Until that release, all competition data is accessible and visible only to the To The Moon team.</p>
+      <!-- PHASE2-END -->
+      <p><strong>Where your data physically lives:</strong> our providers store data on their own infrastructure, which can include servers outside your country, including in the United States. When your data crosses borders this way, it is covered by recognized legal safeguards: Google is certified under the EU–U.S. Data Privacy Framework, and transfers to RevenueCat are covered by its data processing agreement incorporating Standard Contractual Clauses.</p>
+      <p>We may also disclose data if we are legally required to do so, or as part of a business transfer — in which case this policy would continue to apply to your data and you would be notified of any change.</p>
+    </section>
+
+    <!-- ═══════════ 08 ═══════════ -->
+    <section id="s8">
+      <div class="eyebrow">Section 08</div>
+      <h2 class="title">Photos &amp; file storage</h2>
+      <p>Your evidence photos, vision board images, and milestone photos are stored in access-controlled cloud storage (Firebase Storage) under a path tied to your account.</p>
+      <ul class="data">
+        <li><b>Only you can add, change, or delete your files.</b> Write access to your storage path is restricted to your signed-in account.</li>
+        <li><b>All access requires authentication.</b> Stored files cannot be accessed without a signed-in To The Moon session.</li>
+        <li><b>The app never displays your photos to other users.</b> Your Album, evidence photos, and Journey images appear only in your own account's app experience.</li>
+      </ul>
+      <p>Photo capacity depends on your subscription tier, and deleting a photo in the app removes it from storage. If your subscription tier is downgraded and your current number of pictures exceeds the free/comfort cap, your photos will be safely archived, never deleted.</p>
+    </section>
+
+    <!-- ═══════════ 09 ═══════════ -->
+    <section id="s9">
+      <div class="eyebrow">Section 09</div>
+      <h2 class="title">Notifications &amp; reminders</h2>
+      <p>Notifications exist to support your habit loop, not to spam you. Depending on your settings, the app can remind you at a habit's scheduled time, fifteen minutes before it, when previous days have unchecked habits, and near the end of the week before unresolved habits cost points. We may also notify you about app updates.</p>
+      <p>Reminders are scheduled on your device and, for some notices, delivered through Firebase Cloud Messaging using your device's push token. You can disable notifications at any time in the app's settings or in iOS Settings, and the app remains fully functional without them.</p>
+    </section>
+
+    <!-- ═══════════ 10 ═══════════ -->
+    <section id="s10">
+      <div class="eyebrow">Section 10</div>
+      <h2 class="title">Retention &amp; deletion</h2>
+      <p>Your data is retained for as long as your account exists, because the product's purpose is to preserve your history — your records, proof, and Journey are meant to last.</p>
+      <ul class="data">
+        <li><b>In-app deletions are permanent.</b> When you delete content inside the app such as photos, notes, habits, milestones — it is deleted from our servers. Once deleted, it cannot be accessed by us or anyone, and it cannot be recovered.</li>
+        <li><b>Notebook choice.</b> When you delete a habit, you choose whether its notes are kept in your Notebook or deleted with it.</li>
+        <li><b>Account deletion — in the app.</b> You can permanently delete your account from the Profile screen. When you confirm, a secure server process tied to your signed-in account removes your data from our database and file storage, then deletes your authentication account. For Sign in with Apple accounts, the app attempts Apple token revocation as part of this process. When deletion completes, the app signs you out.</li>
+        <li><b>What deletion removes.</b> Everything stored under your account plus related references outside it where applicable, such as reciprocal friend and block records, and all files in your storage folder.</li>
+        <li><b>Deletion is final.</b> A deleted account cannot be recovered — not by you, and not by us. Signing up again with the same email and sign-in method creates a brand-new account with no connection to the old one; data from a deleted account is impossible to recover.</li>
+        <li><b>Legal retention.</b> If specific records must be kept for accounting, fraud prevention, or legal compliance, we retain only what the law requires, for as long as it requires.</li>
+        <li><b>Prefer to ask us?</b> You can also request account deletion by contacting <a class="inline" href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a> from the email associated with your account.</li>
+      </ul>
+      <!-- PHASE2-START : retention note — delete this paragraph when Compete ships -->
+      <p class="muted p2-inline" style="border:1px dashed rgba(207,112,234,0.4); border-radius:12px; padding:14px 18px;">Competitions are an upcoming update; retention rules for competition data will be added to this policy when the feature is released. Until then, any competition-related data is accessible and visible only to the To The Moon team, and deleting your account also removes any competition-related references tied to it.</p>
+      <!-- PHASE2-END -->
+    </section>
+
+    <!-- ═══════════ 11 ═══════════ -->
+    <section id="s11">
+      <div class="eyebrow">Section 11</div>
+      <h2 class="title">Children</h2>
+      <p>To The Moon is not directed to children under 13 (or the minimum age required in your region), and we do not knowingly collect personal data from children. If you believe a child has created an account, contact us at <a class="inline" href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a> and we will delete it.</p>
+    </section>
+
+    <!-- ═══════════ 12 ═══════════ -->
+    <section id="s12">
+      <div class="eyebrow">Section 12</div>
+      <h2 class="title">Security</h2>
+      <p>Your data is protected by authentication on every request, server-side access rules that scope your private data to your account, and the transport and storage security of the infrastructure providers listed in Section 07. On your device, widget data lives in a protected container available only to To The Moon and its widgets.</p>
+      <p>No system can be guaranteed absolutely secure, but access to your private data is restricted by design, and we limit what we collect so there is less information at risk in the first place.</p>
+    </section>
+
+    <!-- ═══════════ 13 ═══════════ -->
+    <section id="s13">
+      <div class="eyebrow">Section 13</div>
+      <h2 class="title">Changes to this policy</h2>
+      <p>When the app gains new capabilities — including the release of upcoming features — this policy will be updated before those capabilities affect your data, and the policy effective date will change.</p>
+    </section>
+
+    <!-- ═══════════ 14 ═══════════ -->
+    <section id="s14">
+      <div class="eyebrow">Section 14</div>
+      <h2 class="title">Contact</h2>
+      <p>Questions, requests, or concerns about your data: <a class="inline" href="mailto:tothemoonhabits@gmail.com"><strong>tothemoonhabits@gmail.com</strong></a>.</p>
+      <p class="muted">You may also have rights under the privacy laws of your region — such as the right to access, correct, export, or delete your data. Contact us and we will honor them. If you're in the EU, UK, or another region with a data protection authority, you also have the right to raise a complaint with that authority — though we'd appreciate the chance to make things right first.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="brand">To The Moon</span>
+    Build what raises you. Break what drains you.<br>
+    <a href="https://tothemoonhabits.github.io/en-support/">Support</a> · © Jesus Legardi. All rights reserved.
+  </footer>
+
+</div>
+
+</body>
+</html>
